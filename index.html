@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performance Report</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-7xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold mb-4">Performance Report</h1>
+
+    <form id="data-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <input type="text" placeholder="Sprint" name="sprint" class="p-2 border rounded" required />
+      <input type="number" placeholder="Planned" name="planned" class="p-2 border rounded" required />
+      <input type="number" placeholder="Delivered" name="delivered" class="p-2 border rounded" required />
+      <input type="number" placeholder="Throughput" name="throughput" class="p-2 border rounded" required />
+      <input type="number" placeholder="Cycle Time Dev" name="cycle" class="p-2 border rounded" required />
+      <input type="number" placeholder="Lead Time" name="lead" class="p-2 border rounded" required />
+      <input type="number" placeholder="SLE 80%" name="sle" class="p-2 border rounded" required />
+      <input type="number" placeholder="Capacity" name="capacity" class="p-2 border rounded" required />
+      <input type="number" placeholder="Consumed" name="consumed" class="p-2 border rounded" required />
+      <button type="submit" class="col-span-1 md:col-span-3 bg-blue-500 text-white p-2 rounded">Adicionar Sprint</button>
+    </form>
+
+    <table class="table-auto w-full border border-gray-300 mb-6">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="px-4 py-2">Sprint</th>
+          <th class="px-4 py-2">Planned</th>
+          <th class="px-4 py-2">Delivered</th>
+          <th class="px-4 py-2">Throughput</th>
+          <th class="px-4 py-2">Cycle Time Dev</th>
+          <th class="px-4 py-2">Lead Time</th>
+          <th class="px-4 py-2">SLE 80%</th>
+          <th class="px-4 py-2">Capacity</th>
+          <th class="px-4 py-2">Consumed</th>
+        </tr>
+      </thead>
+      <tbody id="report-body"></tbody>
+    </table>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-blue-100 p-4 rounded shadow">AVG Throughput: <span id="avg-throughput">-</span></div>
+      <div class="bg-blue-100 p-4 rounded shadow">AVG Cycle Time Dev: <span id="avg-cycle">-</span></div>
+      <div class="bg-blue-100 p-4 rounded shadow">AVG Lead Time: <span id="avg-lead">-</span></div>
+      <div class="bg-blue-100 p-4 rounded shadow">AVG SLE 80%: <span id="avg-sle">-</span></div>
+      <div class="bg-blue-100 p-4 rounded shadow">Capacity Consumed: <span id="avg-capacity">-</span></div>
+    </div>
+
+    <p class="mt-4 text-sm text-gray-600">*Throughput: não inclui cards de UX</p>
+    <p class="text-sm text-gray-600">**Capacity: 5 prod hrs/dia x 4 eng x 10 dias úteis sprint</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

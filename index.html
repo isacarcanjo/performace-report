@@ -53,6 +53,52 @@
     <p class="text-sm text-gray-600">**Capacity: 5 prod hrs/dia x 4 eng x 10 dias úteis sprint</p>
   </div>
 
+  <br>
+  <div class="max-w-7xl mx-auto bg-white p-6 rounded shadow">
+    <!-- Seção de cálculo de capacidade da sprint -->
+    <div class="mt-8 bg-gray-50 p-6 rounded shadow">
+      <h2 class="text-xl font-bold mb-4">Cálculo de Capacidade da Sprint</h2>
+      <form id="capacity-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <input type="number" min="1" placeholder="Dias da sprint" name="dias_sprint" class="p-2 border rounded" required />
+        <input type="number" min="1" placeholder="Horas produtivas/dia" name="horas_produtivas" class="p-2 border rounded" required />
+        <input type="number" min="0" placeholder="Horas ausentes na sprint" name="horas_ausentes" class="p-2 border rounded" required />
+        <input type="number" min="0" placeholder="Horas de treinamentos/cursos" name="horas_treinamento" class="p-2 border rounded" required />
+      </form>
+
+      <div class="mb-4">
+        <h3 class="font-semibold mb-2">Atividades da Sprint</h3>
+        <table class="table-auto w-full border border-gray-300 mb-2">
+          <thead class="bg-gray-200">
+            <tr class="text-center">
+              <th class="px-2 py-1">Atividade</th>
+              <th class="px-2 py-1">Dias</th>
+              <th class="px-2 py-1">Horas</th>
+              <th class="px-2 py-1">Minutos</th>
+              <th class="px-2 py-1"></th>
+            </tr>
+          </thead>
+          <tbody id="atividades-body"></tbody>
+        </table>
+        <form id="atividade-form" class="flex gap-2">
+          <input type="text" placeholder="Nome da atividade" name="nome_atividade" class="p-2 border rounded" required />
+          <input type="number" min="0" placeholder="Dias" name="dias_atividade" class="p-2 border rounded" required />
+          <input type="number" min="0" max="23" placeholder="Horas" name="horas_atividade" class="w-full p-2 border rounded" required />
+          <input type="number" min="0" max="59" placeholder="Minutos" name="minutos_atividade" class="w-full p-2 border rounded" required />
+          <button type="submit" class="bg-green-500 text-white p-2 rounded">Adicionar</button>
+        </form>
+      </div>
+
+      <div class="mb-2">
+        <span class="font-semibold">Horas disponíveis (sem atividades, cursos e treinamentos):</span>
+        <span id="horas-disponiveis" class="ml-2">-</span>
+      </div>
+      <div>
+        <span class="font-semibold">Status:</span>
+        <span id="status-sprint" class="ml-2 px-2 py-1 rounded font-bold">-</span>
+      </div>
+    </div>
+    </div>
+
   <script src="script.js"></script>
 </body>
 </html>
